@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Gayathri Subramanian | Dance Artist Portfolio</title>
+  <meta name="description" content="Official portfolio of Nadanabushanam Dr. Gayathri Subramanian. Explore achievements, awards, upcoming events, and stunning performances." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========== ADMIN TOP BAR ========== -->
+  <div class="admin-top-bar" id="adminTopBar">
+    <div class="admin-bar-title">
+      <span class="admin-badge">Admin Mode</span>
+      <span>Double-click text to edit, or use forms to add content.</span>
+    </div>
+    <button class="admin-btn-logout" onclick="exitAdminMode()">Exit Admin Mode</button>
+  </div>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <span class="brand-icon">✦</span>
+      <span class="brand-name">Dr. Gayathri Subramanian</span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#achievements" class="nav-link">Achievements</a></li>
+      <li><a href="#awards" class="nav-link">Awards</a></li>
+      <li><a href="#gallery" class="nav-link">Gallery</a></li>
+      <li><a href="#videos" class="nav-link">Videos</a></li>
+      <li><a href="#events" class="nav-link">Events</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+      <li><a href="#" class="nav-link nav-admin-btn" onclick="openAdminModal(event)">🔑 Admin</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section class="hero" id="home">
+    <div class="hero-bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+
+    <div class="hero-content">
+      <!-- Profile Photo Placeholder -->
+      <div class="hero-photo-wrapper">
+        <div class="hero-photo-ring"></div>
+        <div class="hero-photo-placeholder" id="heroPhotoUpload">
+          <label for="heroImgInput" class="upload-label">
+            <div class="upload-icon">📸</div>
+            <p>Click to Upload<br/><strong>Profile Photo</strong></p>
+            <span class="upload-hint">JPG / PNG / WEBP</span>
+          </label>
+          <input type="file" id="heroImgInput" accept="image/*" class="file-input" onchange="previewHeroImage(event)" />
+          <img id="heroImgPreview" class="hero-img-preview" src="" alt="Dancer Profile Photo" style="display:none;" />
+          <!-- Default Silhouette SVG -->
+          <svg id="heroImgFallback" class="dancer-svg-fallback" viewBox="0 0 100 100">
+            <defs>
+              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f2e2be" />
+                <stop offset="50%" stop-color="#c9a84c" />
+                <stop offset="100%" stop-color="#8a6f27" />
+              </linearGradient>
+            </defs>
+            <circle cx="50" cy="50" r="45" fill="none" stroke="url(#goldGrad)" stroke-width="0.5" stroke-dasharray="2,2" opacity="0.5" />
+            <path d="M50,22 C52,22 53,20.5 53,19 C53,17.5 52,16 50,16 C48,16 47,17.5 47,19 C47,20.5 48,22 50,22 Z M50,23 C44,23 43,26 41,31 C39,36 33,39 31,43 C29,47 31,49 33,48 C36,46.5 42,42 45,39 C46.5,41 48,43 50,43 C52,43 53.5,41 55,39 C58,42 64,46.5 67,48 C69,49 71,47 69,43 C67,39 61,36 59,31 C57,26 56,23 50,23 Z M50,43 L50,68 L38,82 C37,83 38,84 39,84 C41,84 45,80 48,74 L50,70 L52,74 C55,80 59,84 61,84 C62,84 63,83 62,82 L50,68 Z" fill="url(#goldGrad)" opacity="0.85" />
+            <path d="M50,5 L52,10 L48,10 Z" fill="url(#goldGrad)" opacity="0.6" />
+            <path d="M50,95 L52,90 L48,90 Z" fill="url(#goldGrad)" opacity="0.6" />
+            <text x="50" y="58" font-family="Playfair Display, serif" font-size="5" fill="url(#goldGrad)" font-style="italic" text-anchor="middle" letter-spacing="1">✦ GS ✦</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="hero-text">
+        <p class="hero-tagline">✦ World-Class Dance Artist ✦</p>
+        <h1 class="hero-name" id="dancerName">
+          Nadanabooshanam<br/>Dr. Gayathri <em>Subramanian</em>
+        </h1>
+        <p class="hero-subtitle" id="dancerStyle">Bharatanatyam, Mohiniyattam, Kuchipudi, Kerala Nadanam, Kathakali</p>
+        <p class="hero-description" id="dancerDesc">
+          A visionary artist who breathes life into every performance — where rhythm becomes emotion and movement becomes poetry.
+        </p>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-number" id="statYears">35</span>
+            <span class="stat-label">Years of Dance</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number" id="statShows">500+</span>
+            <span class="stat-label">Performances</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number" id="statAwards">200+</span>
+            <span class="stat-label">Awards Won</span>
+          </div>
+        </div>
+        <div class="hero-cta">
+          <a href="#events" class="btn-primary">Upcoming Events</a>
+          <a href="#videos" class="btn-secondary">Watch Performances</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll-hint">
+      <div class="scroll-dot"></div>
+      <span>Scroll to explore</span>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT SECTION ========== -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">✦ The Journey</p>
+        <h2 class="section-title">About the Artist</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-photo-col">
+          <div class="about-photo-placeholder" id="aboutPhotoUpload" style="position: relative;">
+            <button id="btnRemoveAboutPhoto" onclick="removeAboutPhoto()" style="display:none; position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.6); color: white; border: none; border-radius: 50%; width: 30px; height: 30px; cursor: pointer; z-index: 10;" title="Remove Photo">✕</button>
+            <button id="btnToggleAdjust" onclick="toggleAdjustPanel()" style="display:none; position: absolute; top: 10px; right: 50px; background: rgba(0,0,0,0.6); color: white; border: none; border-radius: 50%; width: 30px; height: 30px; cursor: pointer; z-index: 10; font-size: 14px;" title="Adjust Photo">⚙️</button>
+            <label for="aboutImgInput" class="upload-label" id="aboutUploadLabel">
+              <div class="upload-icon">🖼️</div>
+              <p>Upload<br/><strong>About Photo</strong></p>
+              <span class="upload-hint">JPG / PNG</span>
+            </label>
+            <input type="file" id="aboutImgInput" accept="image/*" class="file-input" onchange="previewAboutImage(event)" />
+            <img id="aboutImgPreview" class="about-img-preview" src="" alt="About Dancer" style="display:none;" />
+            <!-- Default Silhouette SVG for About Section -->
+            <svg id="aboutImgFallback" class="dancer-svg-fallback" viewBox="0 0 100 120" style="aspect-ratio: 5/6; display: block;">
+              <defs>
+                <linearGradient id="goldGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f2e2be" />
+                  <stop offset="50%" stop-color="#c9a84c" />
+                  <stop offset="100%" stop-color="#8a6f27" />
+                </linearGradient>
+              </defs>
+              <rect x="5" y="5" width="90" height="110" fill="none" stroke="url(#goldGrad2)" stroke-width="0.5" opacity="0.4" />
+              <rect x="8" y="8" width="84" height="104" fill="none" stroke="url(#goldGrad2)" stroke-width="0.2" opacity="0.2" />
+              <path d="M50,30 C52,30 53.5,28.5 53.5,27 C53.5,25.5 52,24 50,24 C48,24 46.5,25.5 46.5,27 C46.5,28.5 48,30 50,30 Z M50,31 C43,31 40,35 38,40 C36,44 26,44 22,46 C19,47 19,49 22,49 C26,49 32,47 36,45 C38,47 42,50 45,51 L43,75 L30,95 C29,96 30,97 32,97 C35,97 42,91 46,83 L49,75 L52,83 C56,91 63,97 66,97 C68,97 69,96 68,95 L55,75 L53,51 C56,50 60,47 62,45 C66,47 72,49 76,49 C79,49 79,47 76,46 C72,44 62,44 60,40 C58,35 57,31 50,31 Z" fill="url(#goldGrad2)" opacity="0.85" />
+              <path d="M50,12 L51,15 L49,15 Z M15,15 L17,17 L15,19 L13,17 Z M85,15 L87,17 L85,19 L83,17 Z" fill="url(#goldGrad2)" opacity="0.5" />
+              <text x="50" y="105" font-family="Playfair Display, serif" font-size="5" fill="url(#goldGrad2)" font-style="italic" text-anchor="middle" letter-spacing="2">NADANABUSHANAM</text>
+            </svg>
+            <div id="aboutImgAdjust" style="display:none; position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); width: 80%; background: rgba(0,0,0,0.6); padding: 5px 10px; border-radius: 20px; z-index: 10;">
+              <label style="font-size: 0.75rem; color: #fff; margin-bottom: 2px; display: block; text-align: center;">Adjust Vertical Position</label>
+              <input type="range" id="aboutImgPos" min="0" max="100" value="50" style="width: 100%;" onchange="saveAboutPhotoPos(this.value)" oninput="document.getElementById('aboutImgPreview').style.objectPosition = '50% ' + this.value + '%';" />
+            </div>
+          </div>
+        </div>
+
+        <div class="about-text-col">
+          <h3 class="about-heading" id="aboutHeading">About the Artist</h3>
+          <p class="about-para" id="aboutPara1">
+            Gayathri born to Sri. G. Viswanathan and Smt. Radha Viswanathan. Her Father's family is blessed with the art of Thanjavoor Paintings and Crafts. Their paintings are in the traditional manner.
+          </p>
+          <p class="about-para" id="aboutPara2">
+            She married Sri Subramanian.P.P. (Classical arts and Cinema Promotor ) in the year 2001 and they were blessed with a daughter P.S. Subhalakshmi, who is following the foot-steps of her mother in Dance .
+          </p>
+          <p class="about-para" id="aboutPara3">
+            Gayathri started learning Bharathanatyam at the age of four from Smt. Jayanthi Menon and Guru Sri Nattuvam Paramasivam. She also learned other form of dances like Kuchupudi, Mohiniyattom, Keralanatanam, Kathakali and Thiruvathira during her college days.
+          </p>
+
+          <div class="about-tags">
+            <span class="tag" id="tag1">Bharatanatyam</span>
+            <span class="tag" id="tag2">Mohiniyattam</span>
+            <span class="tag" id="tag3">Kuchipudi</span>
+            <span class="tag" id="tag4">Kerala Nadanam</span>
+            <span class="tag" id="tag5">Kathakali</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ACHIEVEMENTS SECTION ========== -->
+  <section class="achievements-section" id="achievements">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">✦ Milestones</p>
+        <h2 class="section-title">Achievements</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-year">Present</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-icon">🏛️</div>
+            <h4 class="timeline-title">Member of Central Board of Film Certification</h4>
+            <p class="timeline-desc">Member for Central board of Film certification, Government of India.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">2019</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-icon">🎓</div>
+            <h4 class="timeline-title">CCRT Junior Fellowship</h4>
+            <p class="timeline-desc">CCRT Junior Fellowship - Government of India for Bharathanatyam in 2019.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">2018</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-icon">🏆</div>
+            <h4 class="timeline-title">Kerala Sangeeth Nataka Academy Award</h4>
+            <p class="timeline-desc">Kerala sangeeth Nataka Academy (Government of Kerala) Award winner - 2018.</p>
+          </div>
+        </div>
+
+
+
+        <div class="timeline-item">
+          <div class="timeline-year">2016</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-icon">📜</div>
+            <h4 class="timeline-title">Doctor of Indigenous Arts</h4>
+            <p class="timeline-desc">Doctor of Indigenous Arts - Keralanatanam: Received from Academy of Universal Global Peace USA on 11th June 2016.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">Award</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-icon">🏅</div>
+            <h4 class="timeline-title">Devdasi Sashimani Devi Smriti Puraskar</h4>
+            <p class="timeline-desc">Devadasi Nritya mandir Affiliated to Dept of Culture Govt of Odisha.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">Record</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-icon">📖</div>
+            <h4 class="timeline-title">Cultural Book of Records India</h4>
+            <p class="timeline-desc">Excellence Record in Keralanatanam - Classical Dance.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">Award</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-icon">🎖️</div>
+            <h4 class="timeline-title">Sri Jayadev Rashtriya Yuva Pratibha Puraskar</h4>
+            <p class="timeline-desc">By National Culture Mission, Devdasi Nrutya Mandir and Department of Culture, Govt. Of Odisha.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">2014</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-icon">🌟</div>
+            <h4 class="timeline-title">Nrityajyothi Award</h4>
+            <p class="timeline-desc">By Naveen Kalakar National Young Dancers Festival 2014 Bhuvaneswar, Odisha.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">Award</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-icon">🏆</div>
+            <h4 class="timeline-title">Noonkalabharathy Award</h4>
+            <p class="timeline-desc">By Karur Natyanjali Trust, Karur, Tamil Nadu.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">2013</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-icon">🎖️</div>
+            <h4 class="timeline-title">Swathy Vandanam Puraskar</h4>
+            <p class="timeline-desc">Honored by SST Govt. College of Music and Veena Sang Trivandrum. 2013.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">2009</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-icon">👑</div>
+            <h4 class="timeline-title">Natyaratna Award</h4>
+            <p class="timeline-desc">The Guru Gopinath Trust Award "NATYARATNA" received from His Highness Marthandavarma, Thiruvananthapuram Palace in 2009.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">2006</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-icon">🌐</div>
+            <h4 class="timeline-title">Guinness Record Show Performance</h4>
+            <p class="timeline-desc">Award from Sri Sri Ravisankar in 2006 for the training given to the participants of "PUNARNAVA" the Mega Mohiniyattam Performance (The Guinness Record Show) and also performed in the show.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">2002</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-icon">🌟</div>
+            <h4 class="timeline-title">Young Artiste Award</h4>
+            <p class="timeline-desc">Award for Young artiste from Guru Gopinath Trust Kerala 2002.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">2002</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-icon">🎓</div>
+            <h4 class="timeline-title">Senior Scholarship for Dance</h4>
+            <p class="timeline-desc">Senior Scholarship for Dance from Department of Culture Government of India in the year 2002.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== AWARDS SECTION ========== -->
+  <section class="awards-section" id="awards">
+    <div class="awards-bg">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-tag">✦ Honours</p>
+          <h2 class="section-title">Awards &amp; Recognitions</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="awards-grid">
+
+          <div class="award-card featured-award">
+            <div class="award-star-badge">⭐ Featured</div>
+            <div class="award-trophy">🥇</div>
+            <div class="award-ribbon">State Award</div>
+            <h4 class="award-title">Kerala Sangeeth Nataka Academy Award</h4>
+            <p class="award-org">Government of Kerala</p>
+            <p class="award-year">Year: 2018</p>
+            <p class="award-desc">Recognized for outstanding contribution to the field of classical dance.</p>
+          </div>
+
+          <div class="award-card">
+            <div class="award-trophy">🎓</div>
+            <div class="award-ribbon">National Fellowship</div>
+            <h4 class="award-title">CCRT Junior Fellowship</h4>
+            <p class="award-org">Government of India</p>
+            <p class="award-year">Year: 2019</p>
+            <p class="award-desc">Fellowship awarded for excellence in Bharatanatyam.</p>
+          </div>
+
+          <div class="award-card">
+            <div class="award-trophy">📜</div>
+            <div class="award-ribbon">Doctorate</div>
+            <h4 class="award-title">Doctor of Indigenous Arts (Keralanatanam)</h4>
+            <p class="award-org">Academy of Universal Global Peace, USA</p>
+            <p class="award-year">Year: 2016</p>
+            <p class="award-desc">Honorary doctorate awarded for extensive research and performance in Keralanatanam.</p>
+          </div>
+
+          <div class="award-card">
+            <div class="award-trophy">💎</div>
+            <div class="award-ribbon">Excellence in Dance</div>
+            <h4 class="award-title">Natyaratna Award</h4>
+            <p class="award-org">Guru Gopinath Trust</p>
+            <p class="award-year">Year: 2009</p>
+            <p class="award-desc">Awarded by the Guru Gopinath Trust for exceptional mastery in classical dance.</p>
+          </div>
+
+          <div class="award-card">
+            <div class="award-trophy">🏆</div>
+            <div class="award-ribbon">National Culture Award</div>
+            <h4 class="award-title">Sri Jayadev Rashtriya Yuva Pratibha Puraskar</h4>
+            <p class="award-org">National Culture Mission & Dept. of Culture, Govt. of Odisha</p>
+            <p class="award-year">Year: N/A</p>
+            <p class="award-desc">National youth talent award for cultural excellence.</p>
+          </div>
+
+          <div class="award-card">
+            <div class="award-trophy">✨</div>
+            <div class="award-ribbon">Young Dancer Award</div>
+            <h4 class="award-title">Nrityajyothi Award</h4>
+            <p class="award-org">Naveen Kalakar National Young Dancers Festival, Bhubaneswar</p>
+            <p class="award-year">Year: 2014</p>
+            <p class="award-desc">Honored at the Naveen Kalakar National Young Dancers Festival in Odisha.</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== GALLERY SECTION ========== -->
+  <section class="gallery-section" id="gallery">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">✦ Moments</p>
+        <h2 class="section-title">Photo Gallery</h2>
+        <div class="section-line"></div>
+        <p class="section-subtitle">Upload your own photos — showcasing performances, events, and behind-the-scenes moments.</p>
+      </div>
+
+      <!-- ===== ADD PHOTO PANEL ===== -->
+      <div class="add-event-panel" id="addPhotoPanel">
+        <div class="add-event-header">
+          <span class="add-event-icon">📸</span>
+          <h3 class="add-event-heading">Add a New Photo</h3>
+        </div>
+
+        <div class="event-form-grid">
+
+          <!-- Photo Title -->
+          <div class="eform-group eform-full">
+            <label for="photoTitle">Photo Title <span class="req">*</span></label>
+            <input type="text" id="photoTitle" placeholder="e.g. Bharatanatyam Performance 2024" />
+          </div>
+
+          <!-- File Upload -->
+          <div class="eform-group eform-full">
+            <label for="photoFileInput">Photo File <span class="req">*</span></label>
+            <div class="video-drop-zone" id="photoDropZone" onclick="document.getElementById('photoFileInput').click()">
+              <div class="video-play-icon" style="font-size:1.2rem;">📸</div>
+              <p id="photoFileName">Click to select JPG / PNG / WEBP</p>
+            </div>
+            <input type="file" id="photoFileInput" accept="image/*" class="file-input" onchange="handlePhotoFileSelect(event)" style="display:none;" />
+          </div>
+
+        </div>
+
+        <div class="event-form-actions">
+          <button class="btn-add-event" onclick="addGalleryPhoto()">
+            <span>&#x2795;</span> Add Photo
+          </button>
+          <button class="btn-clear-form" onclick="clearPhotoForm()">Clear Form</button>
+        </div>
+      </div>
+
+      <!-- Empty state -->
+      <div class="events-empty-state" id="galleryEmptyState">
+        <div class="empty-icon">📸</div>
+        <p>No photos added yet.<br/>Fill in the form above and click <strong>"Add Photo"</strong> to display your photos here.</p>
+      </div>
+
+      <!-- Dynamic photo grid -->
+      <div class="gallery-grid" id="galleryGrid"></div>
+
+      <!-- Lightbox -->
+      <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <button class="lightbox-close" onclick="closeLightbox()">&#x2715;</button>
+        <button class="lightbox-prev" onclick="changeSlide(-1, event)">&#8249;</button>
+        <img class="lightbox-img" id="lightboxImg" src="" alt="Gallery Image" />
+        <button class="lightbox-next" onclick="changeSlide(1, event)">&#8250;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== VIDEOS SECTION ========== -->
+  <section class="videos-section" id="videos">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">✦ Performances</p>
+        <h2 class="section-title">Dance Videos</h2>
+        <div class="section-line"></div>
+        <p class="section-subtitle">Upload performance videos or paste YouTube links. Add as many as you like.</p>
+      </div>
+
+      <!-- ===== ADD VIDEO PANEL ===== -->
+      <div class="add-event-panel" id="addVideoPanel">
+        <div class="add-event-header">
+          <span class="add-event-icon">🎬</span>
+          <h3 class="add-event-heading">Add a New Video</h3>
+        </div>
+
+        <div class="event-form-grid">
+
+          <!-- Video Title -->
+          <div class="eform-group eform-full">
+            <label for="vidTitle">Video Title <span class="req">*</span></label>
+            <input type="text" id="vidTitle" placeholder="e.g. Bharatanatyam — Alarippu 2024" />
+          </div>
+
+          <!-- YouTube Link -->
+          <div class="eform-group eform-full" id="vidYTGroup">
+            <label for="vidYTInput">YouTube Link <span class="req">*</span></label>
+            <input type="text" id="vidYTInput" class="yt-link-input" placeholder="e.g. https://www.youtube.com/watch?v=..." />
+          </div>
+
+        </div>
+
+        <div class="event-form-actions">
+          <button class="btn-add-event" onclick="addVideo()">
+            <span>&#x2795;</span> Add Video
+          </button>
+          <button class="btn-clear-form" onclick="clearVideoForm()">Clear Form</button>
+        </div>
+      </div>
+
+      <!-- Empty state -->
+      <div class="events-empty-state" id="videosEmptyState">
+        <div class="empty-icon">🎬</div>
+        <p>No videos added yet.<br/>Fill in the form above and click <strong>"Add Video"</strong> to display your videos here.</p>
+      </div>
+
+      <!-- Dynamic video grid -->
+      <div class="videos-grid" id="videosGrid"></div>
+
+    </div>
+  </section>
+
+  <!-- ========== UPCOMING EVENTS SECTION ========== -->
+  <section class="events-section" id="events">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">✦ Don't Miss Out</p>
+        <h2 class="section-title">Upcoming Events</h2>
+        <div class="section-line"></div>
+        <p class="section-subtitle">Add your own events using the form below. All events you add will appear here.</p>
+      </div>
+
+      <!-- ===== ADD EVENT FORM ===== -->
+      <div class="add-event-panel" id="addEventPanel">
+        <div class="add-event-header">
+          <span class="add-event-icon">📅</span>
+          <h3 class="add-event-heading">Add a New Event</h3>
+        </div>
+
+        <div class="event-form-grid">
+
+          <!-- Row 1 -->
+          <div class="eform-group">
+            <label for="evTitle">Event Title <span class="req">*</span></label>
+            <input type="text" id="evTitle" placeholder="e.g. Annual Dance Showcase 2026" />
+          </div>
+
+          <div class="eform-group">
+            <label for="evType">Event Type <span class="req">*</span></label>
+            <select id="evType">
+              <option value="upcoming">🟢 Upcoming Show</option>
+              <option value="workshop">🔵 Workshop / Masterclass</option>
+              <option value="festival">🟣 Festival / Competition</option>
+              <option value="completed">⚫ Completed / Past</option>
+            </select>
+          </div>
+
+          <!-- Row 2 -->
+          <div class="eform-group">
+            <label for="evDay">Day <span class="req">*</span></label>
+            <input type="number" id="evDay" placeholder="DD" min="1" max="31" />
+          </div>
+
+          <div class="eform-group">
+            <label for="evMonth">Month <span class="req">*</span></label>
+            <select id="evMonth">
+              <option value="JAN">January</option>
+              <option value="FEB">February</option>
+              <option value="MAR">March</option>
+              <option value="APR">April</option>
+              <option value="MAY">May</option>
+              <option value="JUN">June</option>
+              <option value="JUL">July</option>
+              <option value="AUG">August</option>
+              <option value="SEP">September</option>
+              <option value="OCT">October</option>
+              <option value="NOV">November</option>
+              <option value="DEC">December</option>
+            </select>
+          </div>
+
+          <div class="eform-group">
+            <label for="evYear">Year <span class="req">*</span></label>
+            <input type="number" id="evYear" placeholder="YYYY" min="2020" max="2040" value="2026" />
+          </div>
+
+          <!-- Row 3 -->
+          <div class="eform-group eform-full">
+            <label for="evVenue">Venue &amp; Location <span class="req">*</span></label>
+            <input type="text" id="evVenue" placeholder="e.g. Nehru Centre Auditorium, Mumbai, Maharashtra" />
+          </div>
+
+          <!-- Row 4 -->
+          <div class="eform-group eform-full">
+            <label for="evTime">Time</label>
+            <input type="text" id="evTime" placeholder="e.g. 7:00 PM onwards" />
+          </div>
+
+          <!-- Row 5 -->
+          <div class="eform-group eform-full">
+            <label for="evDesc">Description</label>
+            <textarea id="evDesc" rows="3" placeholder="Briefly describe the event — dance form, special guests, entry fee, audience info, etc."></textarea>
+          </div>
+
+        </div>
+
+        <div class="event-form-actions">
+          <button class="btn-add-event" onclick="addEvent()">
+            <span>➕</span> Add Event to List
+          </button>
+          <button class="btn-clear-form" onclick="clearEventForm()">Clear Form</button>
+        </div>
+      </div>
+
+      <!-- ===== EVENTS LIST (populated dynamically) ===== -->
+      <div class="events-empty-state" id="eventsEmptyState">
+        <div class="empty-icon">📋</div>
+        <p>No events added yet.<br/>Fill in the form above and click <strong>"Add Event"</strong> to display your events here.</p>
+      </div>
+
+      <div class="events-list" id="eventsList"></div>
+
+    </div>
+  </section>
+
+  <!-- ========== CONTACT SECTION ========== -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">✦ Get in Touch</p>
+        <h2 class="section-title">Contact &amp; Bookings</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3 class="contact-heading">Let's Connect</h3>
+          <p class="contact-para">For performance bookings, event invitations, workshops, or collaborations — reach out using the details below.</p>
+
+          <div class="contact-details">
+            <div class="contact-item">
+              <span class="contact-icon">📧</span>
+              <div>
+                <span class="contact-label">Email</span>
+                <a href="mailto:gayathridance@gmail.com" class="contact-value" id="contactEmail">gayathridance@gmail.com</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">📞</span>
+              <div>
+                <span class="contact-label">Phone / WhatsApp</span>
+                <a href="tel:+919447260917" class="contact-value" id="contactPhone">+91 9447260917</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">📸</span>
+              <div>
+                <span class="contact-label">Instagram</span>
+                <a href="https://instagram.com/dr.gayathrisubramanian" target="_blank" rel="noopener noreferrer" class="contact-value" id="contactInsta">dr.gayathrisubramanian</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">👥</span>
+              <div>
+                <span class="contact-label">Facebook</span>
+                <a href="https://facebook.com/dr.gayathrisubramanian" target="_blank" rel="noopener noreferrer" class="contact-value" id="contactFBValue">dr.gayathrisubramanian</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">📍</span>
+              <div>
+                <span class="contact-label">Location</span>
+                <span class="contact-value" id="contactCity">Thiruvananthapuram, Kerala, India</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="social-links">
+            <a href="#" class="social-btn" id="socialInsta" target="_blank" rel="noopener noreferrer" title="Instagram">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              Instagram
+            </a>
+
+            <a href="#" class="social-btn" id="socialFB" target="_blank" rel="noopener noreferrer" title="Facebook">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              Facebook
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="brand-icon">✦</span>
+          <span class="footer-name" id="footerName">Dr. Gayathri Subramanian</span>
+        </div>
+        <p class="footer-quote">"Dance is the hidden language of the soul." — Martha Graham</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#awards">Awards</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#videos">Videos</a>
+        <a href="#events">Events</a>
+        <a href="#contact">Contact</a>
+        <a href="#" onclick="openAdminModal(event)" style="color: var(--gold-light); font-weight: 500;">🔑 Admin Portal</a>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> <span id="footerArtistName">Dr. Gayathri Subramanian</span>. All Rights Reserved.</p>
+        <p class="footer-made">Crafted with ❤️ for the love of dance</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== ADMIN LOGIN MODAL ========== -->
+  <div class="admin-modal-overlay" id="adminModal" onclick="closeAdminModal()">
+    <div class="admin-modal" onclick="event.stopPropagation()">
+      <div class="admin-modal-header">
+        <div class="admin-modal-icon">🔒</div>
+        <h3 class="admin-modal-title">Admin Access</h3>
+        <p class="admin-modal-subtitle">Enter passcode to unlock editing capabilities</p>
+      </div>
+      <div class="admin-form-group">
+        <label for="adminPasscode">Passcode</label>
+        <div class="admin-input-wrapper">
+          <input type="password" id="adminPasscode" class="admin-input" placeholder="••••••••" onkeydown="handleAdminKeyPress(event)" />
+          <button class="admin-toggle-pwd" onclick="togglePasscodeVisibility()" title="Toggle visibility">👁️</button>
+        </div>
+      </div>
+      <div class="admin-modal-actions">
+        <button class="admin-btn-unlock" onclick="tryAdminUnlock()">Unlock Portal</button>
+        <button class="admin-btn-cancel" onclick="closeAdminModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyBSFzPFs6yhpAHcL6otGqg5zqalrAnSOeg",
+      authDomain: "gayathri-e9d9d.firebaseapp.com",
+      projectId: "gayathri-e9d9d",
+      storageBucket: "gayathri-e9d9d.firebasestorage.app",
+      messagingSenderId: "631110441686",
+      appId: "1:631110441686:web:37c666fede4077451ec777"
+    };
+    firebase.initializeApp(firebaseConfig);
+    window.db = firebase.firestore();
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
